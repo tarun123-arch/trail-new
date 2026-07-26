@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flipkart - Online Shopping</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="logo">
+        <span class="logo-text">Flipkart</span>
+        <span class="logo-sub"><i>Explore <span>Plus</span></i> <i class="fa-solid fa-plus logo-plus"></i></span>
+      </div>
+    </div>
+    <div class="nav-center">
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search for products, brands and more" oninput="handleSearch()" />
+        <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-item login-btn" onclick="toggleLoginModal()">
+        <i class="fa-regular fa-user"></i>
+        <span id="navUserLabel">Login</span>
+        <i class="fa-solid fa-caret-down"></i>
+      </div>
+      <div class="nav-item" onclick="openCart()">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span>Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+      <div class="nav-item">
+        <i class="fa-solid fa-ellipsis-vertical"></i>
+        <span>More</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- CATEGORY BAR -->
+  <div class="category-bar">
+    <div class="category-item" onclick="filterCategory('all')">
+      <img src="https://rukminim2.flixcart.com/flap/128/128/image/29327f40e9c4d26b.png" alt="Grocery"/>
+      <span>Grocery</span>
+    </div>
+    <div class="category-item" onclick="filterCategory('mobiles')">
+      <img src="https://rukminim2.flixcart.com/flap/128/128/image/22fddf3c7da4c4f4.png" alt="Mobiles"/>
+      <span>Mobiles</span>
+    </div>
+    <div class="category-item" onclick="filterCategory('fashion')">
+      <img src="https://rukminim2.flixcart.com/flap/128/128/image/c12afc017e6f24cb.png" alt="Fashion"/>
+      <span>Fashion</span>
+    </div>
+    <div class="category-item" onclick="filterCategory('electronics')">
+      <img src="https://rukminim2.flixcart.com/flap/128/128/image/69c6589653afdb9a.png" alt="Electronics"/>
+      <span>Electronics</span>
+    </div>
+    <div class="category-item" onclick="filterCategory('home')">
+      <img src="https://rukminim2.flixcart.com/flap/128/128/image/ab7e2b022a4587dd.jpg" alt="Home"/>
+      <span>Home</span>
+    </div>
+    <div class="category-item" onclick="filterCategory('appliances')">
+      <img src="https://rukminim2.flixcart.com/flap/128/128/image/0ff199d1bd27eb98.png" alt="Appliances"/>
+      <span>Appliances</span>
+    </div>
+    <div class="category-item" onclick="filterCategory('travel')">
+      <img src="https://rukminim2.flixcart.com/flap/128/128/image/71050627a56b4693.png" alt="Travel"/>
+      <span>Travel</span>
+    </div>
+    <div class="category-item" onclick="filterCategory('toys')">
+      <img src="https://rukminim2.flixcart.com/flap/128/128/image/dff3f7adcf3a90c6.png" alt="Toys"/>
+      <span>Toys</span>
+    </div>
+    <div class="category-item" onclick="filterCategory('beauty')">
+      <img src="https://rukminim2.flixcart.com/flap/128/128/image/dba3302c4a8d3057.png" alt="Beauty"/>
+      <span>Beauty</span>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- BANNER SLIDER -->
+    <div class="banner-slider">
+      <button class="slider-btn left" onclick="prevSlide()"><i class="fa-solid fa-chevron-left"></i></button>
+      <div class="slides-wrapper">
+        <div class="slides" id="slides">
+          <img src="https://rukminim2.flixcart.com/fk-p-flap/1600/270/image/7c6a7b7a3e3e3e3e.jpg" onerror="this.src='https://via.placeholder.com/1600x270/2874f0/ffffff?text=Big+Billion+Days+Sale'" alt="Banner 1"/>
+          <img src="https://rukminim2.flixcart.com/fk-p-flap/1600/270/image/abc.jpg" onerror="this.src='https://via.placeholder.com/1600x270/ff6161/ffffff?text=Electronics+Sale'" alt="Banner 2"/>
+          <img src="https://rukminim2.flixcart.com/fk-p-flap/1600/270/image/def.jpg" onerror="this.src='https://via.placeholder.com/1600x270/fb641b/ffffff?text=Fashion+Week'" alt="Banner 3"/>
+          <img src="https://rukminim2.flixcart.com/fk-p-flap/1600/270/image/ghi.jpg" onerror="this.src='https://via.placeholder.com/1600x270/388e3c/ffffff?text=Home+Appliances'" alt="Banner 4"/>
+        </div>
+      </div>
+      <button class="slider-btn right" onclick="nextSlide()"><i class="fa-solid fa-chevron-right"></i></button>
+      <div class="slider-dots" id="sliderDots"></div>
+    </div>
+
+    <!-- DEALS SECTION -->
+    <section class="section-card">
+      <div class="section-header">
+        <h2>Best Deals</h2>
+        <button class="view-all-btn">View All <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+      <div class="products-grid" id="dealsGrid"></div>
+    </section>
+
+    <!-- ALL PRODUCTS -->
+    <section class="section-card">
+      <div class="section-header">
+        <h2 id="productsTitle">All Products</h2>
+        <div class="sort-filter">
+          <select id="sortSelect" onchange="sortProducts()">
+            <option value="default">Sort By</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Rating</option>
+          </select>
+        </div>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+  </main>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>My Cart (<span id="cartItemCount">0</span>)</h3>
+      <button onclick="closeCart()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total">
+        <span>Total Amount</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <button class="place-order-btn" onclick="placeOrder()">Place Order</button>
+    </div>
+  </div>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal-overlay" id="productModal" onclick="closeModal(event)">
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay" id="loginModal" onclick="closeLoginModal(event)">
+    <div class="login-modal">
+      <div class="login-left">
+        <h2>Login</h2>
+        <p>Get access to your Orders, Wishlist and Recommendations</p>
+      </div>
+      <div class="login-right">
+        <input type="text" id="loginPhone" placeholder="Enter Email/Mobile number" />
+        <input type="password" id="loginPass" placeholder="Password" />
+        <p class="login-terms">By continuing, you agree to Flipkart's <a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a>.</p>
+        <button class="login-submit-btn" onclick="doLogin()">Login</button>
+        <div class="login-divider"><span>OR</span></div>
+        <button class="guest-btn" onclick="guestLogin()">Continue as Guest</button>
+        <p class="new-user">New to Flipkart? <a href="#">Create an account</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h4>ABOUT</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>HELP</h4>
+        <ul>
+          <li><a href="#">Payments</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Cancellation & Returns</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>POLICY</h4>
+        <ul>
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Security</a></li>
+          <li><a href="#">Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>SOCIAL</h4>
+        <ul>
+          <li><a href="#"><i class="fa-brands fa-facebook"></i> Facebook</a></li>
+          <li><a href="#"><i class="fa-brands fa-twitter"></i> Twitter</a></li>
+          <li><a href="#"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Flipkart Clone. Built for demo purposes.</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
